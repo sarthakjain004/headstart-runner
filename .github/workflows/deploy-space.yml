@@ -65,6 +65,7 @@ on:
       - "src/headstart/space_mcp/**"
       - "src/headstart/trends/**"
       - "!src/headstart/space_mcp/__main__.py"
+      - "!src/headstart/serving/tailoring_run.py"
   workflow_dispatch: {}
   repository_dispatch:
     types: [core-push]
@@ -184,6 +185,7 @@ jobs:
             src/headstart/space_mcp/**
             src/headstart/trends/**
             !src/headstart/space_mcp/__main__.py
+            !src/headstart/serving/tailoring_run.py
       - if: always() && steps.runner-setup.outcome == 'success'
         uses: ./.github/actions/runner-teardown
   push-space:
