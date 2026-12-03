@@ -69,7 +69,9 @@ jobs:
         env:
           PYTHONPATH: src
           SPACE_URL: ${{ secrets.SPACE_URL || vars.SPACE_URL }}
-        run: python -u scripts/eval/relevance_benchmark.py run --gate --wait-ready 900 --base "$SPACE_URL"
+          SUBSCRIBERS_REPO: ${{ secrets.SUBSCRIBERS_REPO || vars.SUBSCRIBERS_REPO }}
+          SUBSCRIBERS_TOKEN: ${{ secrets.SUBSCRIBERS_TOKEN }}
+        run: python -u scripts/eval/relevance_benchmark.py run --gate --rolling --wait-ready 900 --base "$SPACE_URL"
       - if: always() && steps.runner-setup.outcome == 'success'
         uses: ./.github/actions/runner-teardown
   links:

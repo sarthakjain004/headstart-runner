@@ -596,7 +596,7 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run search-quality.yml -R "$GITHUB_REPOSITORY" -f after="$AFTER"
+        run: bash .github/steps/pipeline/dispatch-quality.sh
       - name: Outcomes
         if: always() && steps.runner-setup.outcome == 'success'
         continue-on-error: true
