@@ -423,6 +423,7 @@ jobs:
         run: >-
           python -m headstart.ingest.index sync
           --scraped-boards data/state/scraped_boards.json
+          --unledgered-boards data/state
       - name: Prune
         if: needs.scrape-plan.outputs.run == 'true'
         env:
